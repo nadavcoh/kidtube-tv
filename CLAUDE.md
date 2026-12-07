@@ -15,4 +15,5 @@ Read `docs/PLAN.md` first; it holds every decision made so far.
 
 ## Status
 - Done: schema, RLS, sign-up gate, pgTAP tests, CI workflow (first run not yet checked).
-- Next: companion app (web/), TV app + desktop harness (tv/), cron refresh, deploy workflows.
+- Done: web/ scaffold with Google sign-in, session middleware, read-only Library tabs (not yet run against a real Supabase project).
+- Next: YouTube search + approve, Unavailable list, pairing, invites, then TV app + desktop harness (tv/), cron refresh, deploy workflows.
