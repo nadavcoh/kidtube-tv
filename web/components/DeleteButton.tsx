@@ -5,7 +5,7 @@ import { createClient } from "@/lib/supabase/client";
 
 // Deletes one row under the signed-in parent's RLS, then refreshes the page.
 export default function DeleteButton({ table, column, value, label }: {
-  table: "invites" | "household_members"; column: string; value: string; label: string;
+  table: "invites" | "household_members" | "items"; column: string; value: string; label: string;
 }) {
   const router = useRouter();
   async function run() {

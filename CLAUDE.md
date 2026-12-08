@@ -16,10 +16,11 @@ Read `docs/PLAN.md` first; it holds every decision made so far.
 ## Infrastructure
 - Supabase project `kidtube-tv` (ref `kehshwvkdnfuoyocoduq`, eu-central-1, free plan). URL: https://kehshwvkdnfuoyocoduq.supabase.co. It lives in the Vercel-managed Supabase org, so linking it to the Vercel project injects the Supabase env vars automatically.
 - Vercel project `kidtube-tv` (team nadav-cohen-s-projects), root directory `web`, linked to this repo; pushes to `main` deploy. Production domain: https://kidtube-tv.vercel.app. Vercel Auth (SSO protection) is disabled.
-- Env vars on Vercel: `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` (set by hand). `SUPABASE_SERVICE_ROLE_KEY` should arrive via the Supabase integration; `YOUTUBE_API_KEY` is added by hand (sensitive); `CRON_SECRET` later.
+- Env vars on Vercel: `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` (set by hand). `SUPABASE_SERVICE_ROLE_KEY` should arrive via the Supabase integration; `YOUTUBE_API_KEY` is added by hand (sensitive); `CRON_SECRET` (any long random string; Vercel Cron sends it as a Bearer token).
 - Pending in the Supabase dashboard: GitHub integration for this repo (applies the migrations; none applied yet), Google provider (needs a Google OAuth client), Site URL and redirect URLs (`https://kidtube-tv.vercel.app/auth/callback`), and the bootstrap owner row in `app_settings`.
 
 ## Status
 - Done: schema, RLS, sign-up gate, pgTAP tests, CI workflow (first run not yet checked).
 - Done: web/ with Google sign-in, Library tabs, Add (YouTube search/link resolve), approve route, Pair page, Settings (invites, remove parent), pairing API (start/confirm/poll/unpair; TV user gets its own session, handed over once). Typechecks and builds; not yet run against a real Supabase project or YouTube key.
-- Next: cron refresh, Unavailable list, then TV app + desktop harness (tv/), deploy workflows.
+- Done: refresh (lib/refresh.ts): daily Vercel cron `/api/cron/refresh` (needs `CRON_SECRET`; Hobby crons are daily), TV launch `/api/refresh` (TV access token, 15 min throttle), parent `/api/recheck`; Hidden page lists unplayable items. Typechecks and builds.
+- Next: TV app + desktop harness (tv/), deploy workflows (Homebrew repo dispatch), then the fallback-playback spike.

@@ -24,7 +24,8 @@ export async function middleware(request: NextRequest) {
   // The TV has no session yet, so its two pairing routes must stay reachable.
   const open =
     path.startsWith("/login") || path.startsWith("/auth") ||
-    path === "/api/pair/start" || path === "/api/pair/poll";
+    path === "/api/pair/start" || path === "/api/pair/poll" ||
+    path === "/api/refresh" || path.startsWith("/api/cron/");
   if (!user && !open) {
     const url = request.nextUrl.clone();
     url.pathname = "/login";
