@@ -6,3 +6,5 @@ supabase/.branches/
 supabase/.temp/
 *.ipk
 dist/
+next-env.d.ts
+*.tsbuildinfo

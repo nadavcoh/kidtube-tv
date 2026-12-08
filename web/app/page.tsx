@@ -26,6 +26,7 @@ export default async function LibraryPage({
     <main>
       <header className="bar">
         <h1>Library</h1>
+        <Link href="/add">Add</Link>
         <form action="/auth/signout" method="post">
           <button>Sign out</button>
         </form>
