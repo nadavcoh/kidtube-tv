@@ -3,7 +3,8 @@
 Companion app (Next.js 15, English, mobile-first). See docs/PLAN.md.
 
 Built so far: Google sign-in (account picker), session middleware, Library tabs (Videos/Channels/Playlists), Add page (YouTube search biased to Hebrew/IL with strict safe-search, or paste a link) and the approve route.
-Next: Unavailable list, pairing, settings with invites, cron refresh.
+Also built: Pair page and pairing API (`/api/pair/start|confirm|poll|unpair`), Settings with email invites.
+Next: cron refresh, Unavailable list.
 
 Server env vars (see `.env.example`): `SUPABASE_SERVICE_ROLE_KEY`, `YOUTUBE_API_KEY`.
 

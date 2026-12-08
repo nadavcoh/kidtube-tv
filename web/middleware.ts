@@ -21,7 +21,10 @@ export async function middleware(request: NextRequest) {
 
   const { data: { user } } = await supabase.auth.getUser();
   const path = request.nextUrl.pathname;
-  const open = path.startsWith("/login") || path.startsWith("/auth");
+  // The TV has no session yet, so its two pairing routes must stay reachable.
+  const open =
+    path.startsWith("/login") || path.startsWith("/auth") ||
+    path === "/api/pair/start" || path === "/api/pair/poll";
   if (!user && !open) {
     const url = request.nextUrl.clone();
     url.pathname = "/login";
