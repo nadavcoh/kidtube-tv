@@ -13,6 +13,14 @@ Read `docs/PLAN.md` first; it holds every decision made so far.
 - The connector's commit tool fails on a repo with no commits; this repo already has `main`.
 - Keep README.md and this file current when code changes.
 
+## Infrastructure
+- Supabase project `kidtube-tv` (ref `kehshwvkdnfuoyocoduq`, eu-central-1, free plan). URL: https://kehshwvkdnfuoyocoduq.supabase.co
+- Vercel project `kidtube-tv` (team nadav-cohen-s-projects), root directory `web`, linked to this repo. Pushes to `main` deploy.
+- Env vars already set on Vercel: `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`.
+- Still to add by hand: `SUPABASE_SERVICE_ROLE_KEY`, `YOUTUBE_API_KEY` (sensitive), later `CRON_SECRET`.
+- Still to do in the Supabase dashboard: GitHub integration for this repo (applies the migration), Google provider (needs a Google OAuth client), redirect URLs, and the bootstrap owner row in `app_settings`.
+- Vercel Auth (SSO protection) is on for .vercel.app URLs; the second parent cannot open the app until it is disabled or a custom domain is added.
+
 ## Status
 - Done: schema, RLS, sign-up gate, pgTAP tests, CI workflow (first run not yet checked).
 - Done: web/ with Google sign-in, session middleware, Library tabs, Add page (YouTube search/link resolve) and approve route. Typechecks and builds; not yet run against a real Supabase project or YouTube key.
