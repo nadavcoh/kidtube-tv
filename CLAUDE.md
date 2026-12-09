@@ -16,8 +16,8 @@ Read `docs/PLAN.md` first; it holds every decision made so far.
 ## Infrastructure
 - Supabase project `kidtube-tv` (ref `kehshwvkdnfuoyocoduq`, eu-central-1, free plan). URL: https://kehshwvkdnfuoyocoduq.supabase.co. It lives in the Vercel-managed Supabase org, so linking it to the Vercel project injects the Supabase env vars automatically.
 - Vercel project `kidtube-tv` (team nadav-cohen-s-projects), root directory `web`, linked to this repo; pushes to `main` deploy. Production domain: https://kidtube-tv.vercel.app. Vercel Auth (SSO protection) is disabled.
-- Env vars on Vercel: `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` (set by hand). `SUPABASE_SERVICE_ROLE_KEY` should arrive via the Supabase integration; `YOUTUBE_API_KEY` is added by hand (sensitive); `CRON_SECRET` (any long random string; Vercel Cron sends it as a Bearer token).
-- Pending in the Supabase dashboard: GitHub integration for this repo (applies the migrations; none applied yet), Google provider (needs a Google OAuth client), Site URL and redirect URLs (`https://kidtube-tv.vercel.app/auth/callback`), and the bootstrap owner row in `app_settings`.
+- Env vars on Vercel: the Supabase integration injects `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY` and friends (preview and production). Still to add by hand: `YOUTUBE_API_KEY` and `CRON_SECRET` (sensitive; `openssl rand -hex 32`).
+- Supabase: GitHub integration is connected and both migrations are applied; the bootstrap owner row is set in `app_settings` (owner = the repo owner's Google account). Still pending in the dashboard: Google provider (needs a Google OAuth client; redirect URI `https://kehshwvkdnfuoyocoduq.supabase.co/auth/v1/callback`) and Auth URL config (Site URL `https://kidtube-tv.vercel.app`, redirect `https://kidtube-tv.vercel.app/**`).
 
 ## Status
 - Done: schema, RLS, sign-up gate, pgTAP tests, CI workflow (first run not yet checked).
