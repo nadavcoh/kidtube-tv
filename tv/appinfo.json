@@ -5,6 +5,7 @@
   "type": "web",
   "main": "index.html",
   "title": "KidTube",
+  "description": "Kid-safe YouTube player: only videos a parent approved",
   "icon": "icon.png",
   "largeIcon": "largeIcon.png",
   "resolution": "3840x2160",

@@ -1,0 +1,28 @@
+name: Notify Homebrew repo
+
+# Tells nadavcoh/webos-local-slideshow (which hosts the shared webOS Homebrew
+# repo) to rebuild and republish both apps when the TV app changes.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "tv/**"
+  workflow_dispatch: {}
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Send repository_dispatch
+        env:
+          TOKEN: ${{ secrets.SLIDESHOW_DISPATCH_TOKEN }}
+        run: |
+          if [ -z "$TOKEN" ]; then
+            echo "::warning::SLIDESHOW_DISPATCH_TOKEN is not set; the Homebrew repo was not notified."
+            exit 0
+          fi
+          curl -fsS -X POST \
+            -H "Authorization: Bearer $TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${{ github.repository_owner }}/webos-local-slideshow/dispatches" \
+            -d '{"event_type":"kidtube-tv-updated"}'
