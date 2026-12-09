@@ -20,7 +20,9 @@ python3 -m http.server 8000 -d tv
 # open http://localhost:8000/index.html?demo=1      fake library, arrow keys, Enter, Esc
 # open http://localhost:8000/index.html?demo=pair   pairing screen
 pip install playwright && playwright install chromium
-python3 tv/test/smoke.py                            headless smoke test
+python3 tests/tv/smoke.py                           headless smoke test (demo mode)
+python3 tests/tv/flow.py                            real-mode flow with mocked network and a fake YouTube player:
+                                                    pairing, library, playback, end screen, error, session reuse, unpair
 ```
 
 ## Not done yet

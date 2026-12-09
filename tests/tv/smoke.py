@@ -1,9 +1,9 @@
 """Desktop smoke test for the TV app (demo mode): focus movement, playback, end screen, pairing.
-Run from the repo root: python3 tv/test/smoke.py   (needs: pip install playwright && playwright install chromium)"""
+Run from the repo root: python3 tests/tv/smoke.py   (needs: pip install playwright && playwright install chromium)"""
 import os, subprocess, sys, time
 from playwright.sync_api import sync_playwright
 
-root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+root = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "tv")
 srv = subprocess.Popen([sys.executable, "-m", "http.server", "8765", "-d", root], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 time.sleep(1)
 try:
