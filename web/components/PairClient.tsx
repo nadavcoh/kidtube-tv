@@ -3,9 +3,9 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 
-export default function PairClient({ paired }: { paired: boolean }) {
+export default function PairClient({ paired, initialCode = "" }: { paired: boolean; initialCode?: string }) {
   const router = useRouter();
-  const [code, setCode] = useState("");
+  const [code, setCode] = useState(initialCode);
   const [msg, setMsg] = useState("");
 
   async function call(path: string, body?: unknown) {

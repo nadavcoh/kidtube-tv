@@ -23,4 +23,5 @@ Read `docs/PLAN.md` first; it holds every decision made so far.
 - Done: schema, RLS, sign-up gate, pgTAP tests, CI workflow (first run not yet checked).
 - Done: web/ with Google sign-in, Library tabs, Add (YouTube search/link resolve), approve route, Pair page, Settings (invites, remove parent), pairing API (start/confirm/poll/unpair; TV user gets its own session, handed over once). Typechecks and builds; not yet run against a real Supabase project or YouTube key.
 - Done: refresh (lib/refresh.ts): daily Vercel cron `/api/cron/refresh` (needs `CRON_SECRET`; Hobby crons are daily), TV launch `/api/refresh` (TV access token, 15 min throttle), parent `/api/recheck`; Hidden page lists unplayable items. Typechecks and builds.
-- Next: TV app + desktop harness (tv/), deploy workflows (Homebrew repo dispatch), then the fallback-playback spike.
+- Done: tv/ app (pairing with QR, Hebrew RTL home grid, playback, end screen, background refresh), 4K via a 1920x1080 canvas scaled 2x (appinfo resolution 3840x2160), demo mode (`?demo=1`, `?demo=pair`) and `tv/test/smoke.py` (passes headless). `tv/config.js` holds public values only. Not yet run on a real TV.
+- Next: deploy workflows (Homebrew repo dispatch), then run on the real TV, then the fallback-playback spike.

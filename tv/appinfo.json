@@ -1,0 +1,12 @@
+{
+  "id": "com.nadavcoh.kidtubetv",
+  "version": "0.1.0",
+  "vendor": "nadavcoh",
+  "type": "web",
+  "main": "index.html",
+  "title": "KidTube",
+  "icon": "icon.png",
+  "largeIcon": "largeIcon.png",
+  "resolution": "3840x2160",
+  "disableBackHistoryAPI": true
+}
