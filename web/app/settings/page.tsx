@@ -31,7 +31,8 @@ export default async function SettingsPage() {
           </li>
         ))}
       </ul>
-      {me && me.role !== "tv" && <InviteForm householdId={me.household_id} />}
+      {me?.role === "owner" && others.length + (invites?.length ?? 0) === 0 && <InviteForm householdId={me.household_id} />}
+      <p className="muted">Only you and one partner can sign in. Anyone else is blocked.</p>
 
       <form action="/auth/signout" method="post"><button>Sign out</button></form>
     </main>

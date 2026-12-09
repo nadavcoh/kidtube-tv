@@ -1,5 +1,5 @@
 begin;
-select plan(11);
+select plan(13);
 
 -- Helpers that run a query as a given role/user and report counts.
 create function pg_temp.count_as(r text, uid uuid, q text) returns bigint language plpgsql as $$
@@ -66,6 +66,14 @@ select throws_ok(
 insert into public.invites (household_id, email) values ('aaaaaaaa-0000-0000-0000-000000000001', 'new@test.dev');
 insert into auth.users (id, email, aud, role) values ('00000000-0000-0000-0000-0000000000c1', 'new@test.dev', 'authenticated', 'authenticated');
 select is((select role::text from public.household_members where user_id = '00000000-0000-0000-0000-0000000000c1'), 'parent', 'invited user joins as parent');
+
+-- Only the owner and one partner
+select throws_ok(
+  $$insert into public.invites (household_id, email) values ('aaaaaaaa-0000-0000-0000-000000000001', 'third@test.dev')$$,
+  'P0001', 'Only one partner can be invited', 'a second partner cannot be invited');
+select throws_ok(
+  $$select pg_temp.rows_as('authenticated', '00000000-0000-0000-0000-0000000000c1', $q$insert into public.invites (household_id, email) values ('aaaaaaaa-0000-0000-0000-000000000001', 'x@test.dev')$q$)$$,
+  null, null, 'the partner cannot invite anyone');
 
 select * from finish();
 rollback;
