@@ -1,31 +1,47 @@
 # tv
 
-webOS TV app: Hebrew right-to-left, bright and playful, D-pad only, built for 4K (3840x2160).
-The UI is drawn on a 1920x1080 canvas and scaled to the real screen (2x on a 4K TV), so text stays sharp.
+The webOS TV app: Hebrew, right-to-left, bright and playful, D-pad only, built for 4K (declared 3840x2160 in `appinfo.json`). Plain HTML/CSS/JS with no build step.
 
-## What it does
-- First launch: shows a pairing code and QR; the parent enters it in the companion app (TV tab).
-- Home: a Recently added row, a row of individually picked videos, then one row per approved channel/playlist.
-- Left/Right move within a row (mirrored for right-to-left), Up/Down change row, OK plays.
-- Playback (YouTube embed, no YouTube controls): OK or the play/pause keys toggle, Right/Left seek 10 s.
-- When a video ends: tiles for more from the same row, and Home. Back goes up a level; Back on home exits.
-- On launch it asks the server to look for new uploads and reloads quietly if anything changed.
+## Files
+| File | What |
+|---|---|
+| `index.html`, `style.css`, `app.js` | The app. `app.js` is one IIFE: session, library loading, pairing, home grid, player, end screen, keys. |
+| `config.js` | Public values only: Supabase URL, anon key, companion app URL. Never put a secret here (the repo is public). |
+| `demo.js` | Fake library for desktop testing. |
+| `appinfo.json` | webOS app manifest (id `com.nadavcoh.kidtubetv`, `disableBackHistoryAPI` so the app handles Back). |
+| `icon.png`, `largeIcon.png` | App icons. |
+| `vendor/qrcode.js`, `fonts/` | QR generator (qrcode-generator 1.4.4) and the Rubik font (Hebrew and Latin, weights 500 and 800), bundled so nothing loads from a font server. |
 
-## Config
-`config.js` holds public values only (Supabase URL and anon key, companion app URL). Never put secrets there.
+## Behaviour
+- **First launch:** shows a pairing code and a QR; the parent enters it in the companion app (TV tab). The TV then holds its own read-only Supabase session in `localStorage`. If that session is revoked (unpair), the app clears it and shows the code again.
+- **Home:** a "Recently added" row, a row of individually picked videos, then one row per approved channel or playlist. It only reads items marked playable.
+- **Launch refresh:** asks the server to look for new uploads and reloads quietly if anything changed.
+- **Playback:** the YouTube embed with YouTube's own controls off (`controls=0`, `rel=0`, `disablekb=1`). A video that fails shows a short Hebrew message and returns to the grid.
+- **End of video:** tiles for the next videos from the same row, plus Home. No autoplay.
 
-## Test on the desktop
-```
+## Keys
+| Key | Home | Playing | End screen |
+|---|---|---|---|
+| Left / Right | next / previous tile (mirrored for right-to-left) | seek -10 s / +10 s | next / previous tile |
+| Up / Down | change row (remembers the column per row) | - | - |
+| OK | play | play / pause | open |
+| Play, Pause, FF, Rewind | - | play, pause, +10 s, -10 s | - |
+| Back (461, or Backspace/Escape on desktop) | exit the app | to home | to home |
+
+## 4K
+The UI is drawn on a fixed 1920x1080 canvas and scaled to the real screen (`fit()` in `app.js`; 2x on a 4K TV), so text stays sharp. Thumbnails load as `sddefault` from `i.ytimg.com`, with the stored thumbnail as fallback.
+
+## Try it on the desktop
+```bash
 python3 -m http.server 8000 -d tv
-# open http://localhost:8000/index.html?demo=1      fake library, arrow keys, Enter, Esc
-# open http://localhost:8000/index.html?demo=pair   pairing screen
-pip install playwright && playwright install chromium
-python3 tests/tv/smoke.py                           headless smoke test (demo mode)
-python3 tests/tv/flow.py                            real-mode flow with mocked network and a fake YouTube player:
-                                                    pairing, library, playback, end screen, error, session reuse, unpair
+# http://localhost:8000/index.html?demo=1      fake library; arrows, Enter, Esc
+# http://localhost:8000/index.html?demo=pair   pairing screen
 ```
+Automated tests: `../tests/README.md`.
+
+## Shipping to the TV
+There is no build step. `ares-package tv` produces the `.ipk`. In practice the shared Homebrew repo does it: `nadavcoh/webos-local-slideshow` (`deploy-repo.yml`) checks this repo out, packages `tv/` and adds it to `apps.json`. A push to `tv/**` here triggers it through `.github/workflows/deploy-notify.yml` (needs the `SLIDESHOW_DISPATCH_TOKEN` secret). Install or update from the Homebrew Channel. Details: `../docs/SETUP.md`.
 
 ## Not done yet
-- Packaging into the Homebrew repo (deploy workflow dispatch).
-- Fallback playback for videos that refuse to embed (spike, tested last on the real TV).
-- Not yet run on a real TV.
+- Never run on a real TV.
+- Fallback playback for videos that refuse to embed (a JS extractor on Vercel is the chosen approach; stream URLs are tied to the requesting IP, so it must be tested on the TV and may not work).
