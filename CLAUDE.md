@@ -11,7 +11,7 @@ Read `docs/PLAN.md` first; it holds every decision made so far. `docs/SETUP.md` 
 - TV UI is Hebrew RTL; companion UI is English LTR (titles use dir=auto).
 - Access: only the owner and one partner can sign in. Enforced in the database: invite-only sign-up (guard_new_user), owner-only invites, at most one partner (limit_partners). Do not loosen these.
 - The push connector only writes workflow files named `deploy*.yml` under `.github/workflows/`, so CI lives in `deploy-ci.yml`.
-- The connector's commit tool fails on a repo with no commits; this repo already has `main`.
+- The push connector (`gh-push-mcp`) can now create the first commit of an empty repo (fixed 2026-12-10 in `059cf99`; not yet confirmed on a truly empty repo). Before that it failed with "Git Repository is empty", which is why this repo's first push used real git. This repo already has `main`.
 - Keep README.md, this file and the READMEs next to the code (`web/`, `tv/`, `supabase/`, `tests/`) current when code changes.
 
 ## Gotchas already hit (don't re-diagnose)
@@ -37,4 +37,4 @@ Read `docs/PLAN.md` first; it holds every decision made so far. `docs/SETUP.md` 
 - Done: tv/ app (pairing with QR, Hebrew RTL home grid, playback, end screen, background refresh), 4K via a 1920x1080 canvas scaled 2x (appinfo resolution 3840x2160), demo mode (`?demo=1`, `?demo=pair`) and `tests/tv/smoke.py` (demo mode) and `tests/tv/flow.py` (real-mode flow with mocked network and a fake YouTube player; covers pairing, library, playback, end screen, error, session reuse and unpair), both passing headless. `tv/config.js` holds public values only. Not yet run on a real TV.
 - Done: deploy wiring. `webos-local-slideshow/.github/workflows/deploy-repo.yml` also builds and publishes this TV app (shared Homebrew repo, two apps); `.github/workflows/deploy-notify.yml` here dispatches `kidtube-tv-updated` to it on pushes to `tv/**`.
 - Next, in order: (1) Google OAuth client plus Supabase Auth URLs, `YOUTUBE_API_KEY`, `CRON_SECRET`, then redeploy (`docs/SETUP.md`); (2) add the `SLIDESHOW_DISPATCH_TOKEN` secret here; (3) check the CI run and the slideshow repo's `deploy-repo.yml` run (both apps in `apps.json`); (4) install on the real TV and test; (5) fallback playback spike (JS extractor on Vercel, may fail because stream URLs are IP-bound); (6) trial with the kid.
-- Related repos: `nadavcoh/webos-local-slideshow` (hosts the shared Homebrew deploy) and `nadavcoh/gh-push-mcp` (the push connector, with its own known issues listed in its CLAUDE.md).
+- Related repos: `nadavcoh/webos-local-slideshow` (hosts the shared Homebrew deploy) and `nadavcoh/gh-push-mcp` (the push connector, see its CLAUDE.md for the fixed-issue history and its unit tests).
